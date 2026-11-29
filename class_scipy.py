@@ -1063,3 +1063,42 @@
 # plt.legend()
 # plt.show()
 
+# import matplotlib.pyplot as plt
+# import numpy as np
+# from scipy import stats
+# with open("experiment_data.txt","r") as f:
+#     a=np.array(list(map(float,f.readline().strip().split(" "))))
+#     b=np.array(list(map(float,f.readline().strip().split(" "))))
+#     t_stat, p_val = stats.ttest_ind(a,b)
+#     print(p_val)
+# fig,axs = plt.subplots(1,2,figsize=(10,5))
+# means = [np.mean(a), np.mean(b)]
+# labels = ['Group 1', 'Group 2']
+# axs[0].bar(labels,means,color="blue")
+# axs[1].hist(a, alpha=0.5, label='G1')
+# axs[1].hist(b, alpha=0.5, label='G2')
+# axs[1].legend()
+# plt.tight_layout()
+# plt.show()
+
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+with open("dashboard_data.txt","r")as f:
+    a=np.array(list(map(float,f.readline().strip().split(" "))))
+    b=np.array(list(map(float,f.readline().strip().split(" "))))
+fig,axs = plt.subplots(2,2,figsize=(10,8))
+axs[0,0].plot(a,b,color="blue",marker="o")
+axs[0,0].set_title("Line Plot")
+axs[0,1].scatter(a,b,color="blue")
+axs[0,1].set_title("Scatter Plot")
+axs[1,0].bar(a,b,color="blue")
+axs[1,0].set_title("Bar Chart")
+axs[1,1].hist(b,bins=4,color="blue")
+axs[1,1].set_title("Histogram")
+plt.tight_layout()
+plt.show()
+
+
+
+
