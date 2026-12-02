@@ -350,14 +350,3 @@ import numpy as np # 習慣上用 np 當縮寫
 #     Z[i,i]=1
 #     Z[i,-i+N-1]=1
 # print(Z)
-
-
-
-
-
-
-
-
-
-
-
